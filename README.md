@@ -89,6 +89,12 @@ go test ./...
 
 The tests fake Cutt.ly with `httpclienttest`, so they don't need API keys or network access.
 
+The tests in `live_test.go` call the real API and only build with the `live` tag. To run them, set both keys and space the tests out to stay within Cutt.ly's rate limit:
+
+```shell
+CUTTLY_THROTTLE_SECONDS=61 go test -tags live -run '^TestLive' -v -count=1 -timeout 30m .
+```
+
 ## License
 
 MIT. See [LICENSE.md](LICENSE.md).
